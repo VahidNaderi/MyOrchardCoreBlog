@@ -39,6 +39,7 @@ public class AdminCommentController : Controller
         return View(comments);
     }
 
+    [HttpPost]
     public async Task<IActionResult> Approve(string id)
     {
         var comment = await _contentManager.GetAsync(id, VersionOptions.Latest);
@@ -57,6 +58,7 @@ public class AdminCommentController : Controller
         return RedirectToAction("Index");
     }
 
+    [HttpPost]
     public async Task<IActionResult> Delete(string id)
     {
         var comment = await _contentManager.GetAsync(id, VersionOptions.Latest);

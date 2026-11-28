@@ -6,6 +6,8 @@ using OrchardCore.ContentManagement.Display.ContentDisplay;
 using OrchardCore.Data.Migration;
 using OrchardCore.Modules;
 using Vnblog.Commenting.Controllers;
+using Vnblog.Commenting.Filters;
+using Vnblog.Commenting.Services;
 
 namespace Vnblog.Commenting;
 
@@ -19,6 +21,10 @@ public sealed class Startup : StartupBase
         services.AddScoped<IDataMigration, Migrations>();
         services.AddScoped<CommentController>();
         services.AddScoped<AdminCommentController>();
+
+        // Comment submission rate limiting
+        services.AddSingleton<CommentRateLimiter>();
+        services.AddScoped<CommentRateLimitFilter>();
     }
 
     public override void Configure(IApplicationBuilder builder, IEndpointRouteBuilder routes, IServiceProvider serviceProvider)

@@ -14,35 +14,49 @@ namespace Vnblog.Commenting
             _contentDefinitionManager = contentDefinitionManager;
         }
 
-        public int Create()
+        public async Task<int> CreateAsync()
         {
-            _contentDefinitionManager.AlterTypeDefinitionAsync("Comment", type => type
-                .Creatable()
-                .Listable()
-                .DisplayedAs("Comment")
-                .WithPart("TitlePart")
-                .WithPart("CommentPart")
-                .WithPart("CommonPart")
-            );
+            await _contentDefinitionManager
+                .AlterPartDefinitionAsync("CommentPart", part => part
+                    .WithField("AuthorName", field => field
+                        .OfType("TextField")
+                        .WithDisplayName("Author Name")
+                        .WithSettings(new TextFieldSettings
+                        {
+                            Required = true
+                        }))
+                    .WithField("CommentBody", field => field
+                        .OfType("TextField")
+                        .WithDisplayName("Comment Body")
+                        .WithSettings(new TextFieldSettings
+                        {
+                            Required = true,
+                            Hint = "Leave your thoughts here."
+                        }))
+                    .WithField("IsApproved", field => field
+                        .OfType("BooleanField")
+                        .WithDisplayName("Is Approved")
+                        .WithSettings(new BooleanFieldSettings
+                        {
+                            DefaultValue = false
+                        }))
+                    .WithField("RelatedBlogPost", field => field
+                        .OfType("ContentPickerField")
+                        .WithDisplayName("Related Blog Post")
+                        .WithSettings(new ContentPickerFieldSettings
+                        {
+                            Multiple = false,
+                            DisplayedContentTypes = new[] { "BlogPost" }
+                        })));
 
-            _contentDefinitionManager.AlterPartDefinitionAsync("CommentPart", part => part
-                .WithField("AuthorName", field => field
-                    .OfType("TextField")
-                    .WithDisplayName("Author Name")
-                    .WithSettings(new TextFieldSettings { Required = true }))
-                .WithField("CommentBody", field => field
-                    .OfType("TextField")
-                    .WithDisplayName("Comment Body")
-                    .WithSettings(new TextFieldSettings { Required = true, Hint = "Leave your thoughts here." }))
-                .WithField("IsApproved", field => field
-                    .OfType("BooleanField")
-                    .WithDisplayName("Is Approved")
-                    .WithSettings(new BooleanFieldSettings { DefaultValue = false }))
-                .WithField("RelatedBlogPost", field => field
-                    .OfType("ContentPickerField")
-                    .WithDisplayName("Related Blog Post")
-                    .WithSettings(new ContentPickerFieldSettings { Multiple = false, DisplayedContentTypes = new[] { "BlogPost" } }))
-            );
+            await _contentDefinitionManager
+                .AlterTypeDefinitionAsync("Comment", type => type
+                    .Creatable()
+                    .Listable()
+                    .WithDisplayName("Comment")
+                    .WithPart("TitlePart")
+                    .WithPart("CommentPart")
+                    .WithPart("CommonPart"));
 
             return 1;
         }
