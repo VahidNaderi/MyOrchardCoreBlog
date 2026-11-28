@@ -1,0 +1,11 @@
+{% zone "Header" %}
+  <section class="blog-intro" aria-labelledby="blog-title">
+    <span class="eyebrow">THE NOTEBOOK</span>
+    <h1 id="blog-title">{{ Model.ContentItem.DisplayText }}</h1>
+    <p>Thoughts on software engineering, AI, technology, and things I'm learning.</p>
+  </section>
+{% endzone %}
+
+<section class="post-list" aria-label="Blog posts">
+  {{ Model.Content.ListPart | shape_render }}
+</section>

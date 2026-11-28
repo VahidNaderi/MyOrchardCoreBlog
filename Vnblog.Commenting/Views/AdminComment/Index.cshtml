@@ -1,0 +1,41 @@
+﻿@using OrchardCore.ContentManagement
+@model IEnumerable<OrchardCore.ContentManagement.ContentItem>
+
+@{
+    //Layout = "Layout"; // Use Orchard admin layout
+    ViewBag.Title = "Manage Comments";
+}
+
+<h1>Manage Comments</h1>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Author</th>
+            <th>Comment</th>
+            <th>Approved</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var comment in Model)
+        {
+            var author = (string?)comment.Content.CommentPart.AuthorName?.Text;
+            var body = (string?)comment.Content.CommentPart.CommentBody?.Text;
+            var isApproved = (bool?)comment.Content.CommentPart.IsApproved?.Value ?? false;
+
+            <tr>
+                <td>@author</td>
+                <td>@body</td>
+                <td>@(isApproved ? "✔️" : "❌")</td>
+                <td>
+                    @if (!isApproved)
+                    {
+                        <a asp-action="Approve" asp-route-id="@comment.ContentItemId" class="btn btn-success btn-sm">Approve</a>
+                    }
+                    <a asp-action="Delete" asp-route-id="@comment.ContentItemId" class="btn btn-danger btn-sm">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

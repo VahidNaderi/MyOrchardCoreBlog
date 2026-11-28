@@ -1,0 +1,19 @@
+<article class="post-row" data-auto-direction>
+  <div class="post-row-meta">
+    {% assign format = "MMMM dd, yyyy" | t %}
+    {% assign dateString = "DateTime" | shape_new: utc: Model.ContentItem.CreatedUtc, format: format | shape_stringify %}
+    <time datetime="{{ Model.ContentItem.CreatedUtc | date: '%Y-%m-%d' }}">{{ dateString }}</time>
+    {% assign categoryTerms = Model.ContentItem.Content.BlogPost.Category | taxonomy_terms %}
+    {% for term in categoryTerms %}
+      <span class="meta-dot" aria-hidden="true">·</span>
+      <span>{{ term.DisplayText }}</span>
+    {% endfor %}
+  </div>
+  {% a display_for:Model.ContentItem %}
+    <h2 class="post-row-title">{{ Model.ContentItem.DisplayText }}</h2>
+  {% enda %}
+  {% assign subtitle = Model.ContentItem.Content.BlogPost.Subtitle.Text %}
+  {% if subtitle != blank %}
+    <p class="post-row-description">{{ subtitle }}</p>
+  {% endif %}
+</article>

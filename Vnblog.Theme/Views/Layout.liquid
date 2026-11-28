@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="{{ Culture.Name }}" dir="{{ Culture.Dir }}">
+	<head>
+		<meta charset="utf-8">
+			<meta name="viewport" content="width=device-width, initial-scale=1">
+				<meta name="theme-color" content="#fafaf8">
+					<title>{{ "PageTitle" | shape_new | shape_stringify }}</title>
+					{% resources type: "Meta" %}
+
+					<!-- External fonts for initial setup. Self-host WOFF2 files later if preferred. -->
+					<link rel="preconnect" href="https://fonts.googleapis.com">
+						<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+							<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Vazirmatn:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+
+								<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+									<!-- Set the saved color mode before styles load to prevent a bright flash. -->
+									<script>
+										(function () {
+										try {
+										var choice = localStorage.getItem('vnb-theme');
+										var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+										document.documentElement.dataset.theme = choice || (prefersDark ? 'dark' : 'light');
+										} catch (_) { document.documentElement.dataset.theme = 'light'; }
+										}());
+									</script>
+
+									{% style src:"~/VahidBlogTheme/styles/site.css" %}
+									{% script src:"~/VahidBlogTheme/scripts/site.js", at:"Foot" %}
+									{% resources type: "HeadScript" %}
+									{% resources type: "HeadLink" %}
+									{% resources type: "Stylesheet" %}
+									{% render_section "HeadMeta", required: false %}
+								</head>
+	<body>
+		<a class="skip-link" href="#main-content">Skip to content</a>
+		<header class="site-header">
+			<div class="site-header-inner">
+				<a class="site-brand" href="{{ '~/' | href }}" aria-label="Vahid Naderi — home">
+
+					<span class="brand-name">Vahid Naderi</span>
+					<span class="brand-description">
+						Personal notes on technology &amp; life
+					</span>
+				</a>
+				<button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-controls="site-nav" aria-expanded="false">
+					<span></span>
+					<span></span>
+					<span></span>
+				</button>
+				<div class="site-nav" id="site-nav">
+					{% shape "menu", alias: "alias:main-menu", cache_id: "main-menu", cache_fixed_duration: "00:05:00", cache_tag: "alias:main-menu", cache_context: "user.roles" %}
+					<button class="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle light/dark theme">
+						<svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+							<circle cx="12" cy="12" r="4"></circle>
+							<path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"></path>
+						</svg>
+					</button>
+				</div>
+			</div>
+		</header>
+
+		{% render_section "Header", required: false %}
+		<main id="main-content" class="site-main">
+			{% render_section "Messages", required: false %}
+			{% render_body %}
+		</main>
+
+
+		<footer class="site-footer">
+			<div class="container footer-content">
+
+				<div class="footer-copyright">
+					© {{ "now" | date: "%Y" }} Vahid Naderi
+				</div>
+
+				<div class="footer-social">
+					<a href="https://github.com/VahidNaderi"
+					   target="_blank"
+					   rel="noopener noreferrer"
+					   aria-label="GitHub"
+					   title="GitHub">
+						<i class="bi bi-github" aria-hidden="true"></i>
+					</a>
+
+					<a href="https://www.linkedin.com/in/vahidnaderi"
+					   target="_blank"
+					   rel="noopener noreferrer"
+					   aria-label="LinkedIn"
+					   title="LinkedIn">
+						<i class="bi bi-linkedin" aria-hidden="true"></i>
+					</a>
+
+					<a href="https://www.youtube.com/@vahidnaderi"
+					   target="_blank"
+					   rel="noopener noreferrer"
+					   aria-label="YouTube"
+					   title="YouTube">
+						<i class="bi bi-youtube" aria-hidden="true"></i>
+					</a>
+
+					<a href="https://x.com/vahidnaderi2"
+					   target="_blank"
+					   rel="noopener noreferrer"
+					   aria-label="X"
+					   title="X">
+						<i class="bi bi-twitter-x" aria-hidden="true"></i>
+					</a>
+
+					<a href="/rss"
+					   type="application/rss+xml"
+					   aria-label="RSS Feed"
+					   title="RSS Feed">
+						<i class="bi bi-rss-fill" aria-hidden="true"></i>
+					</a>
+				</div>
+
+			</div>
+		</footer>
+
+		<!-- Existing Blog Recipe footer widgets are intentionally not rendered here,
+       to avoid the default 'Your Website 2021' copyright. To restore them,
+       add: {% render_section "Footer", required: false %} inside the footer. -->
+		{% resources type: "FootScript" %}
+	</body>
+</html>

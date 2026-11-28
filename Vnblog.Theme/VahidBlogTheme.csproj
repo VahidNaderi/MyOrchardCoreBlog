@@ -1,0 +1,12 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <!-- Match these versions to your Orchard Core application. This starter targets Orchard Core 3.0.1. -->
+  <ItemGroup>
+    <PackageReference Include="OrchardCore.Theme.Targets" Version="3.0.1" />
+	  <PackageReference Include="OrchardCore.DisplayManagement" Version="3.0.1" />
+  </ItemGroup>
+</Project>

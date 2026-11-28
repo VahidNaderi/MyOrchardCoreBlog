@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio Version 17
-VisualStudioVersion = 17.13.36105.23
+# Visual Studio Version 18
+VisualStudioVersion = 18.12.12405.243 stable
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Cms.Web", "Cms.Web\Cms.Web.csproj", "{7FC1B23A-6F54-4DC8-9837-27D8D67AB921}"
 EndProject
@@ -9,6 +9,10 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution 
 	ProjectSection(SolutionItems) = preProject
 		.gitignore = .gitignore
 	EndProjectSection
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Vnblog.Commenting", "Vnblog.Commenting\Vnblog.Commenting.csproj", "{F74FEEE6-B253-9397-83AD-D51E79A0FAE8}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "VahidBlogTheme", "Vnblog.Theme\VahidBlogTheme.csproj", "{4DBD36BE-7117-FCDD-FD3A-557F06331255}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -20,6 +24,14 @@ Global
 		{7FC1B23A-6F54-4DC8-9837-27D8D67AB921}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{7FC1B23A-6F54-4DC8-9837-27D8D67AB921}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{7FC1B23A-6F54-4DC8-9837-27D8D67AB921}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F74FEEE6-B253-9397-83AD-D51E79A0FAE8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F74FEEE6-B253-9397-83AD-D51E79A0FAE8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F74FEEE6-B253-9397-83AD-D51E79A0FAE8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F74FEEE6-B253-9397-83AD-D51E79A0FAE8}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4DBD36BE-7117-FCDD-FD3A-557F06331255}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4DBD36BE-7117-FCDD-FD3A-557F06331255}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4DBD36BE-7117-FCDD-FD3A-557F06331255}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4DBD36BE-7117-FCDD-FD3A-557F06331255}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

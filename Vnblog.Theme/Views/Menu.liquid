@@ -1,0 +1,7 @@
+<nav class="primary-nav" aria-label="Main navigation">
+  <ul class="menu-list {{ Model.Classes | join: ' ' }}">
+    {% for item in Model.Items %}
+      {{ item | shape_render }}
+    {% endfor %}
+  </ul>
+</nav>
