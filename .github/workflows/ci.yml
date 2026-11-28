@@ -1,0 +1,64 @@
+
+name: Continuous Integration
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build and Validate
+    runs-on: ubuntu-24.04
+
+    env:
+      DOTNET_NOLOGO: true
+      DOTNET_CLI_TELEMETRY_OPTOUT: true
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Restore dependencies
+        run: dotnet restore Cms.Web.sln
+
+      - name: Build solution
+        run: |
+          dotnet build Cms.Web.sln \
+            --configuration Release \
+            --no-restore
+
+      - name: Publish application
+        run: |
+          dotnet publish Cms.Web/Cms.Web.csproj \
+            --configuration Release \
+            --no-build \
+            --no-restore \
+            --output ./artifacts/publish
+
+      - name: Validate published application
+        run: |
+          test -f artifacts/publish/Cms.Web.dll
+          test -f artifacts/publish/Vnblog.Commenting.dll
+          test -f artifacts/publish/VahidBlogTheme.dll
+
+      - name: Remove persistent data
+        run: rm -rf artifacts/publish/App_Data
+
+      - name: Upload published application
+        uses: actions/upload-artifact@v4
+        with:
+          name: weblog-${{ github.sha }}
+          path: artifacts/publish/
+          retention-days: 7
+          if-no-files-found: error
