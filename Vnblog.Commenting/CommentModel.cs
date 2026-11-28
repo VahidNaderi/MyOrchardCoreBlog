@@ -1,9 +1,16 @@
-﻿namespace Vnblog.Commenting
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace Vnblog.Commenting
 {
     public class CommentModel
     {
-        public string AuthorName { get; set; }
-        public string CommentBody { get; set; }
-        public string RelatedBlogPostId { get; set; }
+        [Required]
+        [StringLength(100)]
+        public string AuthorName { get; set; } = string.Empty;
+        [Required]
+        [StringLength(3000)]
+        public string CommentBody { get; set; } = string.Empty;
+        [Required]
+        public string RelatedBlogPostId { get; set; } = string.Empty;
     }
 }

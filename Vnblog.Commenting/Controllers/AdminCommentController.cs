@@ -40,10 +40,11 @@ public class AdminCommentController : Controller
     }
 
     [HttpPost]
+    [ValidateAntiForgeryToken]
     public async Task<IActionResult> Approve(string id)
     {
         var comment = await _contentManager.GetAsync(id, VersionOptions.Latest);
-        if (comment == null)
+        if (comment is null || comment.ContentType != "Comment")
         {
             return NotFound();
         }
@@ -59,10 +60,11 @@ public class AdminCommentController : Controller
     }
 
     [HttpPost]
+    [ValidateAntiForgeryToken]
     public async Task<IActionResult> Delete(string id)
     {
         var comment = await _contentManager.GetAsync(id, VersionOptions.Latest);
-        if (comment == null)
+        if (comment is null || comment.ContentType != "Comment")
         {
             return NotFound();
         }

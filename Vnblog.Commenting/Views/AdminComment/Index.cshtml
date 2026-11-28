@@ -31,9 +31,29 @@
                 <td>
                     @if (!isApproved)
                     {
-                        <a asp-action="Approve" asp-route-id="@comment.ContentItemId" class="btn btn-success btn-sm">Approve</a>
+                        <form asp-action="Approve"
+                              asp-route-id="@comment.ContentItemId"
+                              method="post"
+                              class="d-inline">
+
+                            <button type="submit"
+                                    class="btn btn-success btn-sm">
+                                Approve
+                            </button>
+                        </form>
                     }
-                    <a asp-action="Delete" asp-route-id="@comment.ContentItemId" class="btn btn-danger btn-sm">Delete</a>
+
+                    <form asp-action="Delete"
+                          asp-route-id="@comment.ContentItemId"
+                          method="post"
+                          class="d-inline">
+
+                        <button type="submit"
+                                class="btn btn-danger btn-sm"
+                                onclick="return confirm('Delete this comment?');">
+                            Delete
+                        </button>
+                    </form>
                 </td>
             </tr>
         }
