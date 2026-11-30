@@ -3,10 +3,12 @@ using Microsoft.AspNetCore.Routing;
 using Microsoft.Extensions.DependencyInjection;
 using OrchardCore.ContentManagement;
 using OrchardCore.ContentManagement.Display.ContentDisplay;
+using OrchardCore.Data;
 using OrchardCore.Data.Migration;
 using OrchardCore.Modules;
 using Vnblog.Commenting.Controllers;
 using Vnblog.Commenting.Filters;
+using Vnblog.Commenting.Indexes;
 using Vnblog.Commenting.Services;
 
 namespace Vnblog.Commenting;
@@ -17,6 +19,11 @@ public sealed class Startup : StartupBase
     {
         services.AddContentPart<CommentPart>()
             .UseDisplayDriver<CommentPartDisplayDriver>();
+
+        services.AddContentPart<CommentsPart>()
+            .UseDisplayDriver<CommentsPartDisplayDriver>();
+
+        services.AddIndexProvider<CommentIndexProvider>();
 
         services.AddScoped<IDataMigration, Migrations>();
         services.AddScoped<CommentController>();
@@ -35,6 +42,15 @@ public sealed class Startup : StartupBase
             pattern: "Home/Index",
             defaults: new { controller = "Home", action = "Index" }
         );
+        routes.MapAreaControllerRoute(
+    name: "Vnblog.Commenting.Submit",
+    areaName: "Vnblog.Commenting",
+    pattern: "comments/submit",
+    defaults: new
+    {
+        controller = "Comment",
+        action = "Submit"
+    });
     }
 }
 

@@ -827,3 +827,68 @@ button {
         gap: 16px;
     }
 }
+
+/* Commenting */
+
+.article-comments {
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(128, 128, 128, .25);
+}
+
+    .article-comments h2 {
+        font-size: 1.5rem;
+        margin-bottom: 1.5rem;
+    }
+
+.comment-form {
+    display: grid;
+    gap: 1.25rem;
+}
+
+.comment-field {
+    display: grid;
+    gap: .5rem;
+}
+
+    .comment-field label {
+        font-size: .9rem;
+        font-weight: 500;
+    }
+
+    .comment-field input,
+    .comment-field textarea {
+        width: 100%;
+        box-sizing: border-box;
+        padding: .85rem 1rem;
+        border: 1px solid rgba(128, 128, 128, .35);
+        border-radius: 6px;
+        background: transparent;
+        color: inherit;
+        font: inherit;
+    }
+
+    .comment-field textarea {
+        resize: vertical;
+    }
+
+.comment-submit {
+    justify-self: start;
+    padding: .75rem 1.25rem;
+    border: 0;
+    border-radius: 6px;
+    background: #2563eb;
+    color: white;
+    font: inherit;
+    cursor: pointer;
+}
+
+    .comment-submit:hover {
+        background: #1d4ed8;
+    }
+
+.comment-notice {
+    font-size: .85rem;
+    opacity: .65;
+    margin: 0;
+}

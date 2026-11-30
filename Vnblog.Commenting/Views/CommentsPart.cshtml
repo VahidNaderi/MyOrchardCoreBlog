@@ -1,0 +1,94 @@
+@model Vnblog.Commenting.ViewModels.CommentsPartViewModel
+
+<section class="article-comments" id="comments">
+
+    <header class="comments-header">
+        <h2>Discussion <span>(@Model.Comments.Count)</span></h2>
+    </header>
+
+    @if (Model.Comments.Count == 0)
+    {
+        <p class="comments-empty">
+            No comments yet. Be the first to share your thoughts.
+        </p>
+    }
+    else
+    {
+        <div class="comments-list">
+            @foreach (var comment in Model.Comments)
+            {
+                <article class="comment-item" dir="auto">
+                    <header class="comment-header">
+                        <strong>@comment.AuthorName</strong>
+
+                        @if (comment.CreatedUtc.HasValue)
+                        {
+                            <time datetime="@comment.CreatedUtc.Value.ToString("O")">
+                                @comment.CreatedUtc.Value.ToString("MMMM dd, yyyy")
+                            </time>
+                        }
+                    </header>
+
+                    <div class="comment-body">
+                        @comment.CommentBody
+                    </div>
+                </article>
+            }
+        </div>
+    }
+
+    <div class="comment-form-container">
+
+        <h3>Leave a comment</h3>
+
+        @if (TempData["CommentSubmitted"] is not null)
+        {
+            <p class="comment-success" role="status">
+                Thank you! Your comment is awaiting moderation.
+            </p>
+        }
+
+        <form action="@Url.Action("Submit", "Comment",
+                          new { area = "Vnblog.Commenting" })"
+              method="post"
+              class="comment-form">
+
+            @Html.AntiForgeryToken()
+
+            <input type="hidden"
+                   name="RelatedBlogPostId"
+                   value="@Model.BlogPostId" />
+
+            <div class="comment-field">
+                <label for="comment-author">Name</label>
+                <input type="text"
+                       id="comment-author"
+                       name="AuthorName"
+                       maxlength="100"
+                       autocomplete="name"
+                       required />
+            </div>
+
+            <div class="comment-field">
+                <label for="comment-body">Comment</label>
+                <textarea id="comment-body"
+                          name="CommentBody"
+                          rows="5"
+                          maxlength="3000"
+                          dir="auto"
+                          required></textarea>
+            </div>
+
+            <button type="submit" class="comment-submit">
+                Post comment
+            </button>
+
+            <p class="comment-notice">
+                Comments are reviewed before publication.
+            </p>
+
+        </form>
+
+    </div>
+
+</section>

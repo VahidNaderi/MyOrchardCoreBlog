@@ -30,4 +30,9 @@
     </div>
     <a href="{{ '~/' | href }}" class="back-link">← Back to the blog</a>
   </footer>
+
+	{% if Model.Content.CommentsPart %}
+	{{ Model.Content.CommentsPart | shape_render }}
+	{% endif %}
+
 </article>

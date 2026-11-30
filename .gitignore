@@ -88,3 +88,5 @@ Thumbs.db
 .env
 .env.*
 !.env.example.
+
+**/App_Data_Postgres/
