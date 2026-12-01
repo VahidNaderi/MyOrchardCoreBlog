@@ -9,8 +9,10 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution 
 	ProjectSection(SolutionItems) = preProject
 		.env = .env
 		.env.example = .env.example
+		.gitattributes = .gitattributes
 		.gitignore = .gitignore
 		compose.yaml = compose.yaml
+		scripts\deploy.sh = scripts\deploy.sh
 	EndProjectSection
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Vnblog.Commenting", "Vnblog.Commenting\Vnblog.Commenting.csproj", "{F74FEEE6-B253-9397-83AD-D51E79A0FAE8}"

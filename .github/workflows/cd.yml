@@ -1,0 +1,192 @@
+
+name: Continuous Deployment
+
+on:
+  workflow_run:
+    workflows: ["Continuous Integration"]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: read
+  actions: read
+  id-token: write
+
+concurrency:
+  group: weblog-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Deploy Weblog to AWS
+    runs-on: ubuntu-26.04
+    timeout-minutes: 20
+
+    if: >-
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.head_branch == 'main' &&
+      github.event.workflow_run.head_repository.full_name ==
+        github.repository
+
+    environment: production
+
+    env:
+      AWS_REGION: ${{ vars.AWS_REGION }}
+      DEPLOYMENT_BUCKET: ${{ vars.AWS_DEPLOYMENT_BUCKET }}
+      INSTANCE_ID: ${{ vars.EC2_INSTANCE_ID }}
+      COMMIT_SHA: ${{ github.event.workflow_run.head_sha }}
+      RELEASE_ID: ${{ github.event.workflow_run.head_sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+
+    steps:
+      - name: Checkout deployed revision
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+          persist-credentials: false
+
+      - name: Download CI artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: weblog-${{ github.event.workflow_run.head_sha }}
+          path: ./artifacts/publish
+          github-token: ${{ github.token }}
+          run-id: ${{ github.event.workflow_run.id }}
+
+      - name: Validate artifact
+        run: |
+          test -f artifacts/publish/Cms.Web.dll
+          test -f artifacts/publish/Vnblog.Commenting.dll
+          test -f artifacts/publish/VahidBlogTheme.dll
+          test ! -e artifacts/publish/App_Data
+          bash -n scripts/deploy.sh
+
+      - name: Check deployment revision
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          latest_sha=$(gh api \
+            "repos/$GITHUB_REPOSITORY/branches/main" \
+            --jq '.commit.sha')
+
+          if [[ "$latest_sha" != "$COMMIT_SHA" ]]; then
+            echo "This build has been superseded."
+            exit 1
+          fi
+
+      - name: Authenticate to AWS
+        uses: aws-actions/configure-aws-credentials@v6.3.1
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+          role-session-name: weblog-${{ github.run_id }}
+
+      - name: Package application
+        run: |
+          tar -czf "$RUNNER_TEMP/$RELEASE_ID.tar.gz" \
+            -C artifacts/publish .
+
+      - name: Upload deployment files
+        run: |
+          aws s3 cp \
+            "$RUNNER_TEMP/$RELEASE_ID.tar.gz" \
+            "s3://$DEPLOYMENT_BUCKET/releases/$RELEASE_ID.tar.gz"
+
+          aws s3 cp \
+            scripts/deploy.sh \
+            "s3://$DEPLOYMENT_BUCKET/releases/$RELEASE_ID.sh"
+
+      - name: Execute deployment on EC2
+        id: deployment
+        run: |
+          set -euo pipefail
+
+          remote_script=$(cat <<EOF
+          set -eu
+
+          WORK_DIR=\$(mktemp -d)
+          trap 'rm -rf "\$WORK_DIR"' EXIT
+
+          aws s3 cp \
+            "s3://$DEPLOYMENT_BUCKET/releases/$RELEASE_ID.tar.gz" \
+            "\$WORK_DIR/release.tar.gz" \
+            --region "$AWS_REGION"
+
+          aws s3 cp \
+            "s3://$DEPLOYMENT_BUCKET/releases/$RELEASE_ID.sh" \
+            "\$WORK_DIR/deploy.sh" \
+            --region "$AWS_REGION"
+
+          bash "\$WORK_DIR/deploy.sh" \
+            "$RELEASE_ID" \
+            "\$WORK_DIR/release.tar.gz"
+          EOF
+          )
+
+          parameters=$(jq -n \
+            --arg script "$remote_script" \
+            '{
+              commands: [$script],
+              executionTimeout: ["600"]
+            }')
+
+          command_id=$(aws ssm send-command \
+            --instance-ids "$INSTANCE_ID" \
+            --document-name "AWS-RunShellScript" \
+            --comment "Deploy Weblog $RELEASE_ID" \
+            --parameters "$parameters" \
+            --query "Command.CommandId" \
+            --output text)
+
+          echo "command_id=$command_id" >> "$GITHUB_OUTPUT"
+          echo "SSM command: $command_id"
+
+      - name: Monitor deployment
+        env:
+          COMMAND_ID: ${{ steps.deployment.outputs.command_id }}
+        run: |
+          set -euo pipefail
+
+          for attempt in $(seq 1 90); do
+            if ! result=$(aws ssm get-command-invocation \
+              --command-id "$COMMAND_ID" \
+              --instance-id "$INSTANCE_ID" \
+              --output json); then
+
+              sleep 10
+              continue
+            fi
+
+            status=$(jq -r '.Status' <<< "$result")
+
+            echo "Deployment status: $status"
+
+            case "$status" in
+              Success)
+                jq -r '.StandardOutputContent' <<< "$result"
+                exit 0
+                ;;
+
+              Failed|Cancelled|TimedOut|Cancelling)
+                jq -r '.StandardOutputContent' <<< "$result"
+                jq -r '.StandardErrorContent' <<< "$result"
+                exit 1
+                ;;
+            esac
+
+            sleep 10
+          done
+
+          echo "Timed out monitoring deployment."
+          exit 1
+
+      - name: Deployment summary
+        run: |
+          {
+            echo "## Weblog deployment successful"
+            echo ""
+            echo "- Release: $RELEASE_ID"
+            echo "- Commit: $COMMIT_SHA"
+            echo "- Region: $AWS_REGION"
+            echo "- Instance: $INSTANCE_ID"
+          } >> "$GITHUB_STEP_SUMMARY"
