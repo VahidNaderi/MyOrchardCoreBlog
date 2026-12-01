@@ -11,6 +11,7 @@ RELEASES="$ROOT/releases"
 CURRENT="$ROOT/current"
 NEW_RELEASE="$RELEASES/$RELEASE_ID"
 SERVICE="weblog"
+KEEP_RELEASES=5
 
 # Prevent invalid release paths.
 if [[ ! "$RELEASE_ID" =~ ^[a-f0-9]{40}-[0-9]+-[0-9]+$ ]]; then
@@ -79,6 +80,61 @@ rollback() {
     fi
 }
 
+
+cleanup_old_releases() {
+    local active_release
+    local release
+    local retained=0
+    local -a releases=()
+
+    active_release="$(readlink -f "$CURRENT")" || return 1
+
+    if [[ ! -d "$active_release" ]]; then
+        echo "ERROR: Cannot identify active release."
+        return 1
+    fi
+
+    mapfile -t releases < <(
+        find "$RELEASES" \
+            -mindepth 1 \
+            -maxdepth 1 \
+            -type d \
+            -printf '%T@ %p\n' |
+        sort -nr |
+        cut -d' ' -f2-
+    )
+
+    echo "Cleaning up old releases..."
+
+    for release in "${releases[@]}"; do
+
+        # Only process directories matching our release ID format.
+        if [[ ! "$(basename "$release")" =~ ^[a-f0-9]{40}-[0-9]+-[0-9]+$ ]]; then
+            continue
+        fi
+
+        retained=$((retained + 1))
+
+        if [[ "$release" == "$active_release" ||
+              "$release" == "$PREVIOUS_RELEASE" ]]; then
+            echo "Protecting: $release"
+            continue
+        fi
+
+        if (( retained <= KEEP_RELEASES )); then
+            echo "Retaining: $release"
+            continue
+        fi
+
+        echo "Removing old release: $release"
+
+        rm -rf -- "$release" || return 1
+    done
+
+    echo "Release cleanup completed."
+}
+
+
 echo "Deploying release: $RELEASE_ID"
 
 if [[ -e "$NEW_RELEASE" ]]; then
@@ -122,6 +178,10 @@ if ! wait_for_health; then
     journalctl -u "$SERVICE" -n 50 --no-pager || true
     rollback
     exit 1
+fi
+
+if ! cleanup_old_releases; then
+    echo "WARNING: Old release cleanup failed."
 fi
 
 echo "Deployment completed successfully."
