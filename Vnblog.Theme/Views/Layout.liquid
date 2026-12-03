@@ -1,36 +1,41 @@
 <!doctype html>
 <html lang="{{ Culture.Name }}" dir="{{ Culture.Dir }}">
 	<head>
-		<meta charset="utf-8">
-			<meta name="viewport" content="width=device-width, initial-scale=1">
-				<meta name="theme-color" content="#fafaf8">
-					<title>{{ "PageTitle" | shape_new | shape_stringify }}</title>
-					{% resources type: "Meta" %}
+		<meta charset="utf-8"/>
+		<meta name="viewport" content="width=device-width, initial-scale=1"/>
+		<meta name="theme-color" content="#fafaf8"/>
+		<title>{{ "PageTitle" | shape_new | shape_stringify }}</title>
+		<link rel="alternate" type="application/rss+xml" title="Vahid Naderi's Blog" href="https://vahidnaderi.com/rss"/>
+		{% resources type: "Meta" %}
 
-					<!-- External fonts for initial setup. Self-host WOFF2 files later if preferred. -->
-					<link rel="preconnect" href="https://fonts.googleapis.com">
-						<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-							<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Vazirmatn:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+		<link rel="icon" href="/favicon.ico" sizes="any"/>
+		<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png"/>
+		<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"/>
 
-								<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
-									<!-- Set the saved color mode before styles load to prevent a bright flash. -->
-									<script>
-										(function () {
-										try {
-										var choice = localStorage.getItem('vnb-theme');
-										var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-										document.documentElement.dataset.theme = choice || (prefersDark ? 'dark' : 'light');
-										} catch (_) { document.documentElement.dataset.theme = 'light'; }
-										}());
-									</script>
+		<!-- External fonts for initial setup. Self-host WOFF2 files later if preferred. -->
+		<link rel="preconnect" href="https://fonts.googleapis.com"/>
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
+		<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Vazirmatn:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
 
-									{% style src:"~/VahidBlogTheme/styles/site.css" %}
-									{% script src:"~/VahidBlogTheme/scripts/site.js", at:"Foot" %}
-									{% resources type: "HeadScript" %}
-									{% resources type: "HeadLink" %}
-									{% resources type: "Stylesheet" %}
-									{% render_section "HeadMeta", required: false %}
-								</head>
+		<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"/>
+		<!-- Set the saved color mode before styles load to prevent a bright flash. -->
+		<script>
+			(function () {
+			try {
+			var choice = localStorage.getItem('vnb-theme');
+			var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+			document.documentElement.dataset.theme = choice || (prefersDark ? 'dark' : 'light');
+			} catch (_) { document.documentElement.dataset.theme = 'light'; }
+			}());
+		</script>
+
+		{% style src:"~/VahidBlogTheme/styles/site.css" %}
+		{% script src:"~/VahidBlogTheme/scripts/site.js", at:"Foot" %}
+		{% resources type: "HeadScript" %}
+		{% resources type: "HeadLink" %}
+		{% resources type: "Stylesheet" %}
+		{% render_section "HeadMeta", required: false %}
+	</head>
 	<body>
 		<a class="skip-link" href="#main-content">Skip to content</a>
 		<header class="site-header">

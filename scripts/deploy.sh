@@ -166,6 +166,25 @@ fi
 chown -R root:weblog "$NEW_RELEASE"
 chmod -R u=rwX,g=rX,o= "$NEW_RELEASE"
 
+# Configure persistent writable sitemap cache.
+install -d \
+    -o weblog \
+    -g weblog \
+    -m 750 \
+    "$ROOT/shared/sm-cache"
+
+install -d \
+    -o root \
+    -g weblog \
+    -m 750 \
+    "$NEW_RELEASE/wwwroot/Default"
+
+rm -rf -- "$NEW_RELEASE/wwwroot/Default/sm-cache"
+
+ln -s \
+    "$ROOT/shared/sm-cache" \
+    "$NEW_RELEASE/wwwroot/Default/sm-cache"
+
 echo "Activating new release..."
 activate_release "$NEW_RELEASE"
 

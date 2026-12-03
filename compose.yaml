@@ -1,7 +1,7 @@
 
 services:
   postgres:
-    image: postgres:16
+    image: postgres:18
     container_name: weblog-postgres
     restart: unless-stopped
 
