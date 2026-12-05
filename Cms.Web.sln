@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 18
-VisualStudioVersion = 18.12.12405.243 stable
+VisualStudioVersion = 18.12.12405.243
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Cms.Web", "Cms.Web\Cms.Web.csproj", "{7FC1B23A-6F54-4DC8-9837-27D8D67AB921}"
 EndProject
@@ -18,6 +18,53 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Vnblog.Commenting", "Vnblog.Commenting\Vnblog.Commenting.csproj", "{F74FEEE6-B253-9397-83AD-D51E79A0FAE8}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "VahidBlogTheme", "Vnblog.Theme\VahidBlogTheme.csproj", "{4DBD36BE-7117-FCDD-FD3A-557F06331255}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "ops", "ops", "{E785A4FE-586C-415B-8953-65EF99E4C559}"
+	ProjectSection(SolutionItems) = preProject
+		ops\DISASTER-RECOVERY.md = ops\DISASTER-RECOVERY.md
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "clouadwatch", "clouadwatch", "{53330D53-3FDD-4FC8-AABB-3DB2BAB6E191}"
+	ProjectSection(SolutionItems) = preProject
+		ops\cloudwatch\weblog-config.json = ops\cloudwatch\weblog-config.json
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "inventory", "inventory", "{CB70BBA1-4745-4932-83E9-856D84EDF441}"
+	ProjectSection(SolutionItems) = preProject
+		ops\inventory\active-release.txt = ops\inventory\active-release.txt
+		ops\inventory\dotnet-runtimes.txt = ops\inventory\dotnet-runtimes.txt
+		ops\inventory\installed-packages.txt = ops\inventory\installed-packages.txt
+		ops\inventory\os-release.txt = ops\inventory\os-release.txt
+		ops\inventory\systemd-timers.txt = ops\inventory\systemd-timers.txt
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "nginx", "nginx", "{1A4BA897-697A-44DE-B509-E0BEDFAEC410}"
+	ProjectSection(SolutionItems) = preProject
+		ops\nginx\nginx.conf = ops\nginx\nginx.conf
+		ops\nginx\weblog.conf = ops\nginx\weblog.conf
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "scripts", "scripts", "{4F8EE140-9E91-4D99-BC9E-4AC33C857F7C}"
+	ProjectSection(SolutionItems) = preProject
+		ops\scripts\backup.sh = ops\scripts\backup.sh
+		ops\scripts\export-ops.sh = ops\scripts\export-ops.sh
+		ops\scripts\notify-failure.sh = ops\scripts\notify-failure.sh
+		ops\scripts\reload-nginx.sh = ops\scripts\reload-nginx.sh
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "security", "security", "{EBD694B4-B411-4C79-BD85-AE8BDE0519E0}"
+	ProjectSection(SolutionItems) = preProject
+		ops\security\20auto-upgrades = ops\security\20auto-upgrades
+		ops\security\52weblog-unattended-upgrades = ops\security\52weblog-unattended-upgrades
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "systemd", "systemd", "{B4E4F9A9-07AB-4D39-9C0C-F91234F5861E}"
+	ProjectSection(SolutionItems) = preProject
+		ops\systemd\weblog-backup.service = ops\systemd\weblog-backup.service
+		ops\systemd\weblog-backup.timer = ops\systemd\weblog-backup.timer
+		ops\systemd\weblog-notify@.service = ops\systemd\weblog-notify@.service
+		ops\systemd\weblog.service = ops\systemd\weblog.service
+	EndProjectSection
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -40,6 +87,14 @@ Global
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{53330D53-3FDD-4FC8-AABB-3DB2BAB6E191} = {E785A4FE-586C-415B-8953-65EF99E4C559}
+		{CB70BBA1-4745-4932-83E9-856D84EDF441} = {E785A4FE-586C-415B-8953-65EF99E4C559}
+		{1A4BA897-697A-44DE-B509-E0BEDFAEC410} = {E785A4FE-586C-415B-8953-65EF99E4C559}
+		{4F8EE140-9E91-4D99-BC9E-4AC33C857F7C} = {E785A4FE-586C-415B-8953-65EF99E4C559}
+		{EBD694B4-B411-4C79-BD85-AE8BDE0519E0} = {E785A4FE-586C-415B-8953-65EF99E4C559}
+		{B4E4F9A9-07AB-4D39-9C0C-F91234F5861E} = {E785A4FE-586C-415B-8953-65EF99E4C559}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {5561B79E-9809-48AA-9E74-2B71C34EEA73}

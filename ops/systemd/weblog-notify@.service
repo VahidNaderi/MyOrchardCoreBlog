@@ -1,0 +1,9 @@
+[Unit]
+Description=Weblog failure notification for %i
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=root
+ExecStart=/bin/bash /opt/weblog/scripts/notify-failure.sh %i

@@ -1,0 +1,15 @@
+[Unit]
+Description=Weblog PostgreSQL and Orchard Data Backup
+Wants=network-online.target
+After=network-online.target postgresql.service
+
+[Service]
+Type=oneshot
+User=root
+ExecStart=/opt/weblog/scripts/backup.sh
+
+Nice=10
+IOSchedulingClass=best-effort
+IOSchedulingPriority=7
+
+UMask=0077
