@@ -4,7 +4,7 @@ set -Eeuo pipefail
 umask 027
 [[ $EUID == 0 ]] || { echo 'Run with sudo'; exit 1; }
 . /etc/os-release
-[[ $ID == ubuntu && $VERSION_ID == 24.04 && $(dpkg --print-architecture) == amd64 ]] || { echo 'Ubuntu 26.04 amd64 required'; exit 1; }
+[[ $ID == ubuntu && $VERSION_ID == 26.04 && $(dpkg --print-architecture) == amd64 ]] || { echo 'Ubuntu 26.04 amd64 required'; exit 1; }
 ROOT=/var/www/orchard
 [[ ! -e $ROOT/current && ! -L $ROOT/current ]] || { echo 'Existing release detected; refusing'; exit 1; }
 if [[ -d $ROOT/shared/App_Data && -n $(find "$ROOT/shared/App_Data" -mindepth 1 -print -quit) ]]; then echo 'Existing App_Data detected; refusing'; exit 1; fi

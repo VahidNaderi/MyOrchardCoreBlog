@@ -21,7 +21,7 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "VahidBlogTheme", "Vnblog.Th
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "ops", "ops", "{E785A4FE-586C-415B-8953-65EF99E4C559}"
 	ProjectSection(SolutionItems) = preProject
-		bootstrap.sh = bootstrap.sh
+		ops\bootstrap.sh = ops\bootstrap.sh
 		ops\DISASTER-RECOVERY.md = ops\DISASTER-RECOVERY.md
 	EndProjectSection
 EndProject
