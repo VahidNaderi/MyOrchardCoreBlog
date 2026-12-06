@@ -119,6 +119,10 @@
 					</a>
 				</div>
 
+				<button type="button" id="analytics-settings" class="analytics-settings">
+					Privacy preferences
+				</button>
+
 			</div>
 		</footer>
 
@@ -126,5 +130,36 @@
        to avoid the default 'Your Website 2021' copyright. To restore them,
        add: {% render_section "Footer", required: false %} inside the footer. -->
 		{% resources type: "FootScript" %}
+
+		<section id="analytics-consent"
+				 class="analytics-consent"
+				 aria-label="Analytics preferences"
+				 hidden="">
+
+			<div class="analytics-consent-content">
+				<h2>Privacy preferences</h2>
+
+				<p>
+					This website uses Google Analytics to understand
+					how readers use the blog and improve its content.
+					Analytics is optional and is enabled only with
+					your permission.
+				</p>
+
+				<a href="/privacy-policy">Privacy policy</a>
+			</div>
+
+			<div class="analytics-consent-actions">
+				<button type="button" id="analytics-reject">
+					Decline
+				</button>
+
+				<button type="button" id="analytics-accept">
+					Accept analytics
+				</button>
+			</div>
+
+		</section>
+		{% script src:"~/VahidBlogTheme/scripts/analytics.js", at:"Foot", append_version:true %}
 	</body>
 </html>

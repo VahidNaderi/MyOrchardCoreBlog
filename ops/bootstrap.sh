@@ -16,7 +16,7 @@ done
 if systemctl is-active --quiet weblog.service || systemctl is-active --quiet weblog-backup.timer; then echo 'Existing active units detected; refusing'; exit 1; fi
 export DEBIAN_FRONTEND=noninteractive
 apt-get update
-apt-get install -y nginx postgresql-16 postgresql-client-16 aspnetcore-runtime-10.0 certbot curl ca-certificates unzip git jq unattended-upgrades
+apt-get install -y nginx postgresql-18 postgresql-client-18 aspnetcore-runtime-10.0 certbot curl ca-certificates unzip git jq unattended-upgrades
 systemctl enable --now postgresql
 if [[ $(runuser -u postgres -- psql -XAt -c "SELECT 1 FROM pg_database WHERE datname='weblog'") == 1 ]]; then
   if [[ $(runuser -u postgres -- psql -XAt -d weblog -c "SELECT count(*) FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace WHERE n.nspname NOT IN ('pg_catalog','information_schema') AND n.nspname NOT LIKE 'pg_toast%' AND c.relkind IN ('r','p','v','m','S')") != 0 ]]; then echo 'Existing database objects detected; refusing'; exit 1; fi
