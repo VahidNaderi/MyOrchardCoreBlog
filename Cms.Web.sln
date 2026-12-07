@@ -23,6 +23,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "ops", "ops", "{E785A4FE-586
 	ProjectSection(SolutionItems) = preProject
 		ops\bootstrap.sh = ops\bootstrap.sh
 		ops\DISASTER-RECOVERY.md = ops\DISASTER-RECOVERY.md
+		ops\WEBLOG-OPERATIONS.md = ops\WEBLOG-OPERATIONS.md
 	EndProjectSection
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "clouadwatch", "clouadwatch", "{53330D53-3FDD-4FC8-AABB-3DB2BAB6E191}"
