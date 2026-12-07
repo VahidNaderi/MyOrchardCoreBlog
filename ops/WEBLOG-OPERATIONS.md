@@ -27,6 +27,12 @@
 | Amazon SES | Frankfurt SMTP, port 587 STARTTLS; Orchard email/workflow |
 | Search Console / GA4 | Search indexing and consent-based audience analytics |
 
+## External tools
+https://securityheaders.com/
+https://pagespeed.web.dev/
+https://www.bing.com/webmasters
+https://www.linkedin.com/post-inspector
+
 ## Production layout
 
 ```text
