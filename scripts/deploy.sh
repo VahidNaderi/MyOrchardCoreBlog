@@ -185,6 +185,22 @@ ln -s \
     "$ROOT/shared/sm-cache" \
     "$NEW_RELEASE/wwwroot/Default/sm-cache"
 
+# Configure persistent writable ImageSharp cache.
+install -d \
+    -o weblog \
+    -g weblog \
+    -m 750 \
+    "$ROOT/shared/is-cache"
+
+if [[ -L "$NEW_RELEASE/wwwroot/Default/is-cache" ]]; then
+    rm -- "$NEW_RELEASE/wwwroot/Default/is-cache"
+elif [[ -d "$NEW_RELEASE/wwwroot/Default/is-cache" ]]; then
+    rm -rf -- "$NEW_RELEASE/wwwroot/Default/is-cache"
+
+ln -s \
+    "$ROOT/shared/is-cache" \
+    "$NEW_RELEASE/wwwroot/Default/is-cache"
+
 echo "Activating new release..."
 activate_release "$NEW_RELEASE"
 
