@@ -984,3 +984,15 @@ button {
         max-width: none;
     }
 }
+.article-banner {
+    margin: 0 0 2.5rem;
+    overflow: hidden;
+    border-radius: 12px;
+}
+
+    .article-banner img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        object-fit: cover;
+    }
