@@ -13,7 +13,6 @@
     <PackageReference Include="MySqlConnector" Version="2.6.1" />
     <PackageReference Include="Microsoft.Bcl.Cryptography" Version="10.0.16" />
     <PackageReference Include="OrchardCore.Application.Cms.Targets" Version="3.0.1" />
-    <PackageReference Include="SixLabors.ImageSharp" Version="3.2.0" />
     <PackageReference Include="System.Security.Cryptography.Pkcs" Version="10.0.13" />
   </ItemGroup>
 
