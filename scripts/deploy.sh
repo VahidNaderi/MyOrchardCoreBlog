@@ -196,6 +196,7 @@ if [[ -L "$NEW_RELEASE/wwwroot/Default/is-cache" ]]; then
     rm -- "$NEW_RELEASE/wwwroot/Default/is-cache"
 elif [[ -d "$NEW_RELEASE/wwwroot/Default/is-cache" ]]; then
     rm -rf -- "$NEW_RELEASE/wwwroot/Default/is-cache"
+fi
 
 ln -s \
     "$ROOT/shared/is-cache" \
